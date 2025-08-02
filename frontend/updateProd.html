@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Edit Products</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    #search-bar-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    #search-bar-container input {
+      width: 50%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .category-section {
+      margin-bottom: 40px;
+    }
+
+    .category-section h2 {
+      color: #34495e;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 5px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .product-form {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .product-form input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .product-form img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .product-form button {
+      padding: 10px 16px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .product-form button:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Update Products</h1>
+
+  <!-- 🔍 Search Bar -->
+  <div id="search-bar-container">
+    <input type="text" id="search-input" placeholder="Search products..." />
+  </div>
+
+  <div id="product-container">
+    <!-- Category Sections Will Be Injected Here -->
+  </div>
+
+  <script>
+    let allProducts = [];
+
+    async function fetchProducts() {
+      try {
+        const categories = ['electronics', 'clothing', 'fitness'];
+        const fetchPromises = categories.map(category =>
+          fetch(`http://localhost:4000/products/${category}`).then(res => res.json())
+        );
+
+        const results = await Promise.all(fetchPromises);
+        allProducts = results.flat(); // merge all products into one array
+        renderProducts(allProducts);
+      } catch (error) {
+        console.error('Failed to fetch products:', error);
+        document.getElementById('product-container').innerHTML = '<p style="color:red;">Error loading products.</p>';
+      }
+    }
+
+    function renderProducts(products) {
+      const container = document.getElementById('product-container');
+      container.innerHTML = '';
+
+      const categories = ['electronics', 'clothing', 'fitness'];
+
+      categories.forEach(category => {
+        const categoryProducts = products.filter(p => p.category.toLowerCase() === category);
+
+        if (categoryProducts.length > 0) {
+          const section = document.createElement('div');
+          section.className = 'category-section';
+
+          const title = document.createElement('h2');
+          title.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+          section.appendChild(title);
+
+          const grid = document.createElement('div');
+          grid.className = 'product-grid';
+
+          categoryProducts.forEach(product => {
+            const form = document.createElement('div');
+            form.className = 'product-form';
+
+            form.innerHTML = `
+              <img src="${product.image}" alt="${product.name}">
+              <input type="text" value="${product.name}" placeholder="Name" class="name" />
+              <input type="number" value="${product.price}" placeholder="Price" class="price" />
+              <input type="number" value="${product.stock}" placeholder="Stock" class="stock" />
+              <input type="text" value="${product.category}" placeholder="Category" class="category" />
+              <input type="text" value="${product.description}" placeholder="Description" class="description" />
+              <input type="text" value="${product.image}" placeholder="Image URL" class="image" />
+              <button onclick="updateProduct('${product._id}', this)">Update</button>
+            `;
+            grid.appendChild(form);
+          });
+
+          section.appendChild(grid);
+          container.appendChild(section);
+        }
+      });
+    }
+
+    async function updateProduct(id, button) {
+      const form = button.parentElement;
+
+      const updatedProduct = {
+        name: form.querySelector('.name').value,
+        price: parseFloat(form.querySelector('.price').value),
+        stock: parseInt(form.querySelector('.stock').value),
+        category: form.querySelector('.category').value.toLowerCase(),
+        description: form.querySelector('.description').value,
+        image: form.querySelector('.image').value
+      };
+
+      let updateRoute = '';
+      if (updatedProduct.category === 'electronics') {
+        updateRoute = 'electronics';
+      } else if (updatedProduct.category === 'clothing') {
+        updateRoute = 'clothing';
+      } else if (updatedProduct.category === 'fitness') {
+        updateRoute = 'fitness';
+      } else {
+        alert('Invalid category for updating.');
+        return;
+      }
+
+      try {
+        const response = await fetch(`http://localhost:4000/products/${updateRoute}/update/${id}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(updatedProduct)
+        });
+
+        const result = await response.json();
+        alert('Product updated successfully!');
+      } catch (error) {
+        console.error('Update failed:', error);
+        alert('Failed to update product.');
+      }
+    }
+
+    // 🔍 Search Functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('search-input');
+
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase();
+        const filtered = allProducts.filter(product =>
+          product.name.toLowerCase().includes(query) ||
+          product.category.toLowerCase().includes(query) ||
+          product.description.toLowerCase().includes(query)
+        );
+        renderProducts(filtered);
+      });
+
+      fetchProducts();
+    });
+  </script>
+</body>
+</html>

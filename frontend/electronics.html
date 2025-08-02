@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Electronics - SmartCart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-light: #3f37c9;
+      --secondary: #3a0ca3;
+      --accent: #f72585;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --success: #4cc9f0;
+      --warning: #f8961e;
+      --danger: #ef233c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #f5f7ff;
+      min-height: 100vh;
+    }
+
+    main {
+      padding-top: 120px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5" opacity="0.2"/></svg>');
+      background-size: 40px 40px;
+      opacity: 0.3;
+    }
+
+    .logo-circle {
+      width: 100px;
+      height: 100px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-circle:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
+
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      opacity: 0.9;
+      position: relative;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: white;
+      padding: 15px 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .logo:hover {
+      color: var(--secondary);
+    }
+
+    .logo img {
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover img {
+      transform: rotate(-10deg);
+    }
+
+    .nav-links-wrapper {
+      display: flex;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links li {
+      margin: 0 12px;
+      position: relative;
+    }
+
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background-color: rgba(67, 97, 238, 0.1);
+    }
+
+    .nav-links a.active {
+      color: white;
+      background-color: var(--primary);
+    }
+
+    .nav-links a.active:hover {
+      background-color: var(--primary-light);
+    }
+
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: transform 0.3s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-img-container {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f0f0f0;
+    }
+
+    .product-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 16px;
+    }
+
+    .product-info h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .product-price {
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .product-rating {
+      color: #ffb400;
+      font-size: 0.9rem;
+    }
+
+    .product-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .product-actions button {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+
+    .add-to-cart {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .wishlist-btn {
+      background-color: #f8f9fa;
+      color: var(--primary);
+    }
+
+    .wishlist-btn:hover {
+      background-color: #eaeaea;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-circle">
+    <img src="smartcart.png" height="70px" width="70px" alt="SmartCart Logo">
+  </div>
+  <h1>All Electronics</h1>
+  <p>Explore top-rated gadgets and gear</p>
+</header>
+
+<!-- Embedded navbar -->
+<div id="navbar"></div>
+<div class="products-grid" id="electronics-container"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const userEmail = localStorage.getItem('userEmail');
+  const username = localStorage.getItem('username');
+  if (username) {
+    document.getElementById('navbar-username').textContent = username;
+  }
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const container = document.getElementById('electronics-container');
+  const apiURL = 'http://localhost:4000/products/electronics';
+
+  fetch(apiURL)
+    .then(res => res.json())
+    .then(products => {
+      container.innerHTML = '';
+      products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+
+        const rating = (Math.random() * 2 + 3).toFixed(1);
+        const fullStars = Math.floor(rating);
+        const hasHalf = rating % 1 >= 0.5;
+        const emptyStars = 5 - fullStars - (hasHalf ? 1 : 0);
+        let starsHTML = '';
+
+        for (let i = 0; i < fullStars; i++) starsHTML += '<i class="fas fa-star"></i>';
+        if (hasHalf) starsHTML += '<i class="fas fa-star-half-alt"></i>';
+        for (let i = 0; i < emptyStars; i++) starsHTML += '<i class="far fa-star"></i>';
+
+        card.innerHTML = `
+          <div class="product-img-container">
+            <img src="${product.image}" alt="${product.name}" class="product-img">
+          </div>
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <div class="product-price">$${product.price.toFixed(2)}</div>
+            <div class="product-rating">${starsHTML}</div>
+            <div class="product-actions">
+              <button class="add-to-cart"><i class="fas fa-cart-plus"></i> Add</button>
+              <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.wishlist-btn').addEventListener('click', () => {
+          if (!userEmail) {
+            alert('Please log in to add items to your wishlist.');
+            return;
+          }
+
+          fetch('http://localhost:4000/wishlist/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: userEmail,
+              productId: product._id,
+              name: product.name,
+              price: product.price,
+              image: product.image
+            })
+          })
+          .then(res => res.json())
+          .then(data => alert('Added to wishlist!'))
+          .catch(err => console.error('Error adding to wishlist:', err));
+        });
+
+        container.appendChild(card);
+      });
+    })
+    .catch(err => {
+      container.innerHTML = `<p style="color: red;">Error loading products. Try again later.</p>`;
+      console.error(err);
+    });
+});
+
+
+ document.addEventListener('DOMContentLoaded', () => {
+  fetch('navbar.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('navbar').innerHTML = data;
+      //displayUserName();
+
+      // Add scroll effect to navbar
+      window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+      });
+    })});
+</script>
+
+</body>
+</html>

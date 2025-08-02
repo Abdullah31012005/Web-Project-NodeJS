@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Account</title>
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-light: #3f37c9;
+      --secondary: #3a0ca3;
+      --accent: #f72585;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --success: #4cc9f0;
+      --warning: #f8961e;
+      --danger: #ef233c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #f5f7ff;
+      min-height: 100vh;
+    }
+
+    main {
+      padding-top: 120px;
+    }
+
+    header {
+      background-color: #34495e;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 20px;
+    }
+
+    header img {
+      height: 100px;
+      width: 100px;
+      border-radius: 10px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-top: 15px;
+    }
+
+   nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: #2c3e50;
+  padding: 15px 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center; /* Centers nav-container */
+}
+
+.nav-container {
+  display: flex;
+  flex-direction: column; /* Stack logo and links */
+  align-items: center;
+  text-align: center;
+}
+
+
+    .logo {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      margin: 0 15px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .nav-links a:hover {
+      background-color: #3498db;
+    }
+
+    .account-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+      margin: 40px auto;
+    }
+
+    .account-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .account-container label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    .account-container input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .account-container button {
+      margin-top: 20px;
+      padding: 10px;
+      width: 100%;
+      background: #4a69bd;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .account-container button:hover {
+      background: #3b5b99;
+    }
+
+    .logout {
+      background: #e74c3c;
+      margin-top: 10px;
+    }
+
+    .logout:hover {
+      background: #c0392b;
+    }
+    .password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 10px; /* space for the eye icon */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
+  font-size: 18px;
+}
+
+header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="white" stroke-width="0.5" stroke-dasharray="5,5" opacity="0.2"/></svg>');
+      background-size: 40px 40px;
+      opacity: 0.3;
+    }
+
+    .logo-circle {
+      width: 100px;
+      height: 100px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-circle:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      opacity: 0.9;
+      position: relative;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: white;
+      padding: 15px 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .logo:hover {
+      color: var(--secondary);
+    }
+
+    .logo img {
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover img {
+      transform: rotate(-10deg);
+    }
+
+    .nav-links-wrapper {
+      display: flex;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links li {
+      margin: 0 12px;
+      position: relative;
+    }
+
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background-color: rgba(67, 97, 238, 0.1);
+    }
+
+    .nav-links a.active {
+      color: white;
+      background-color: var(--primary);
+    }
+
+    .nav-links a.active:hover {
+      background-color: var(--primary-light);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+   <header>
+    <div class="logo-circle">
+      <img src="smartcart.png" height="70px" width="70px" alt="SmartCart Logo">
+    </div>
+    <h1>Welcome to SmartCart</h1>
+    <p>Discover amazing products at unbeatable prices</p>
+  </header>
+  <!-- Navigation Bar -->
+ <div id="navbar"></div>
+
+  <!-- Main Account Section -->
+  <!-- Keep everything the same above this line -->
+
+<!-- Main Account Section -->
+<div class="account-container">
+  <h2>My Account</h2>
+
+  <!-- Vertical Option Menu -->
+  <div id="options-menu" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+    <button onclick="showSection('info')" class="tab-btn">Account Info</button>
+    <button onclick="showSection('wishlist')" class="tab-btn">Wishlist</button>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+
+  <!-- Section: Account Info -->
+  <div id="section-info" class="tab-section" style="display: none;">
+    <label for="first_name">Name:</label>
+    <input type="text" id="first_name" />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" disabled />
+
+    <label for="address">Address:</label>
+    <input type="text" id="address"  />
+
+    <label for="password">Password</label>
+    <div class="password-wrapper">
+    <input type="password" id="password" value="${userData.password || ''}" />
+    <span class="toggle-password" onclick="togglePassword()">👁️</span>
+  </div>
+
+  <button onclick="saveChanges()">Save Changes</button>
+  </div>
+
+  <!-- Section: Cart -->
+  
+
+  <!-- Section: Wishlist -->
+  <div id="section-wishlist" class="tab-section" style="display: none;">
+    <p>Your wishlist is currently empty.</p>
+  </div>
+</div>
+
+<script>
+  const userEmail = localStorage.getItem("userEmail");
+  if (!userEmail) {
+    alert("You're not logged in!");
+    window.location.href = "login.html";
+  }
+
+  async function loadUserInfo() {
+    try {
+      const res = await fetch("http://localhost:4000/users/info", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email: userEmail })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        document.getElementById("first_name").value = data.first_name || "";
+        document.getElementById("email").value = data.email || userEmail;
+        document.getElementById("address").value = data.address;
+        document.getElementById("password").value = data.password || "";
+
+        document.getElementById("user-name").textContent = `Hello, ${data.first_name || "User"}`;
+      } else {
+        alert("Error fetching user info: " + data.message);
+      }
+    } catch (err) {
+      alert("Server error: " + err.message);
+    }
+  }
+
+  loadUserInfo();
+
+  function saveChanges() {
+    const updatedUser = {
+      email: userEmail,
+      name: document.getElementById("first_name").value,
+      password: document.getElementById("password").value
+    };
+
+    fetch("http://localhost:4000/users/update", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(updatedUser)
+    })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message || "Profile updated successfully!");
+      })
+      .catch(err => {
+        alert("Error updating profile.");
+        console.error(err);
+      });
+  }
+
+  async function loadWishlist() {
+  const container = document.getElementById("wishlist-items");
+  container.innerHTML = "<p>Loading your wishlist...</p>";
+
+  try {
+    const res = await fetch("http://localhost:4000/users/wishlist", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email: userEmail })
+    });
+
+    const data = await res.json();
+
+    if (res.ok && Array.isArray(data.wishlist) && data.wishlist.length > 0) {
+      container.innerHTML = ""; // Clear loading text
+
+      data.wishlist.forEach(item => {
+        const itemDiv = document.createElement("div");
+        itemDiv.style.border = "1px solid #ccc";
+        itemDiv.style.borderRadius = "8px";
+        itemDiv.style.padding = "10px";
+        itemDiv.style.marginBottom = "10px";
+        itemDiv.style.display = "flex";
+        itemDiv.style.alignItems = "center";
+        itemDiv.style.gap = "15px";
+
+        itemDiv.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 6px;">
+          <div>
+            <h4 style="margin: 0 0 5px;">${item.name}</h4>
+            <p style="margin: 0; color: #555;">$${item.price}</p>
+          </div>
+        `;
+
+        container.appendChild(itemDiv);
+      });
+    } else {
+      container.innerHTML = "<p>Your wishlist is currently empty.</p>";
+    }
+  } catch (err) {
+    container.innerHTML = "<p>Error loading wishlist.</p>";
+    console.error(err);
+  }
+}
+
+
+  function logout() {
+    localStorage.removeItem("userEmail");
+    window.location.href = "login.html";
+  }
+
+  function showSection(id) {
+  const sections = document.querySelectorAll('.tab-section');
+  sections.forEach(section => section.style.display = 'none');
+  const sectionToShow = document.getElementById('section-' + id);
+  sectionToShow.style.display = 'block';
+
+  if (id === "wishlist") {
+    loadWishlist();
+  }
+}
+
+
+  function togglePassword() {
+  const passwordInput = document.getElementById("password");
+  passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+      fetch('navbar.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('navbar').innerHTML = data;
+          displayUserName();
+          
+          // Add scroll effect to navbar
+          window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+              nav.classList.add('scrolled');
+            } else {
+              nav.classList.remove('scrolled');
+            }
+          });
+        });
+    });
+
+    async function displayUserName() {
+      const email = localStorage.getItem("userEmail");
+      if (!email) return;
+
+      try {
+        const response = await fetch("http://localhost:4000/users/info", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          const userName = data.first_name;
+          document.getElementById("user-name").textContent = "Hello, " + userName;
+        } else {
+          console.error("User not found");
+        }
+      } catch (error) {
+        console.error("Error fetching user info:", error);
+      }
+    }
+  
+
+</script>
+
+<style>
+  .tab-btn {
+    background: #4a69bd;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .tab-btn:hover {
+    background: #3b5b99;
+  }
+
+  .tab-section {
+    margin-top: 20px;
+  }
+</style>
+</body>
+</html>

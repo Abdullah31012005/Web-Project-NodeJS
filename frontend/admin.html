@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel - Add Product</title>
+  <style>
+    body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: aquamarine;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.admin-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #444;
+}
+
+input, textarea {
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px;
+  border: none;
+  background-color: #2e86de;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #1b4f72;
+}
+
+#responseMessage {
+  margin-top: 20px;
+  text-align: center;
+  color: green;
+}
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <h1>Add New Product</h1>
+    <form id="productForm">
+      <label>Product Name</label>
+      <input type="text" id="name" required />
+
+      <label>Price</label>
+      <input type="number" id="price" required />
+
+      <label>Stock</label>
+      <input type="number" id="stock" required />
+
+      <label>Description</label>
+      <textarea id="description" required></textarea>
+
+      <label>Category</label>
+      <input type="text" id="category" required />
+
+      <label>Image URL</label>
+      <input type="url" id="image" placeholder="https://example.com/image.jpg" required />
+
+      <button type="submit">Add Product</button>
+    </form>
+
+    <div id="responseMessage"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+<script>
+document.getElementById("productForm").addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const categoryInput = document.getElementById("category").value.trim().toLowerCase();
+
+  // Category-to-route mapping
+  const categoryRoutes = {
+    electronics: "electronics",
+    clothing: "clothing",
+    fitness: "fitness"
+  };
+
+  const categoryRoute = categoryRoutes[categoryInput];
+
+  if (!categoryRoute) {
+    document.getElementById("responseMessage").textContent = "Error: Invalid category!";
+    return;
+  }
+
+  const product = {
+    name: document.getElementById("name").value,
+    price: parseFloat(document.getElementById("price").value),
+    stock: parseInt(document.getElementById("stock").value),
+    description: document.getElementById("description").value,
+    category: categoryInput,
+    image: document.getElementById("image").value,
+  };
+
+  try {
+    const response = await fetch(`http://localhost:4000/products/${categoryRoute}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(product),
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      document.getElementById("responseMessage").textContent = "Product added successfully!";
+      document.getElementById("productForm").reset();
+    } else {
+      document.getElementById("responseMessage").textContent = "Error: " + data.message;
+    }
+  } catch (err) {
+    document.getElementById("responseMessage").textContent = "Server error: " + err.message;
+  }
+});
+</script>
+</html>
